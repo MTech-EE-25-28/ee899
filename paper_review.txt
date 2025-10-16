@@ -1,0 +1,141 @@
+Sr. No.	Paper Title	Paper Link	Application	Reader	Status	Summary	Missing points/concepts (not mentioned points)	Drawbacks	Important Points	Hardware/Software
+1	FPGA-Based Acceleration of Expectation Maximization Algorithm Using High-Level Synthesis	https://ieeexplore.ieee.org/abstract/document/9049183?casa_token=eWFmfC8g3ygAAAAA:OBxJTfMNcBp-avFlP-uwoUJHy3VM4osBTrw9ix5G1JjabuV89bcp1AR_HlrRNpNrMroBOhY5Y1WL	Image Processing	Dan Mani Binu	Completed	"Expectation Maximization is performed on Gaussian Mixture Models to differentiate gaussians into different clusters. Expectation consists of an E-Step as well as an M-step. Flow of control involves computation of Maximization Step before Expectation step. The reason for not starting with E-step and ending with M Step for each iteration is because of the complicated memory access pattern between these steps and also membership value is too big to store in FPGA memory
+Connecting M-step to E-step with channel extension reduced
+global memory access and because of less memory load and
+store units, hardware resource utilization also decreased.
+
+The work also focussed on comparison between logic element utilization by implementing different ways of connecting kernels through channels. For example when data is read from one channel and that same data is written to another channel, Computation cost is less whereas if the same data is transferred through two channels simultaneously to different kernels logical elements increase.
+FIFO based system reduces on-chip memory usage."	The paper does not discuss usage of Gaussian mixture models in practical application. The use of the following in image processing could have been mentioned 	"The biggest disadvantage of using FPGA over GPU was that for CPU and GPU implementations, the highest dimension size achieved is 32 with 32 clusters and highest cluster size was 100 with 24 dimansions whereas for FPGA based implementation the highest dimension size achieved is 6 and highest cluster size achieved is 6.
+
+The E step calculation has 2 parts, the channel communication between the two kernels was not achieved here because of the large value of log likelihood, therefore those values have to be stored in global memory which is time consuming and requires more resource as compared to the later"	The usage of OpenCL language to introduce channels into kernels is very relevant and can be put to good use in image detection. The paper has made efforts to look into power optimizations of different devices under consideration which might be quite helpful in our venture	"Stratix V A7
+Arria 10 FPGA
+E5-2637 CPU"
+2	Real-time data analysis for medical diagnosis using FPGA-accelerated neural networks	https://link.springer.com/article/10.1186/s12859-018-2505-7	Medical Application	Hari Vikinesh	Completed	"This paper discussed the data analysis in medical applications to improve success rate significantly using Deep Neural Networks. In this paper, a low-latency Multi-layer Perception processor using FPGA is implemented. This design can be used to directly interface various sensors resulting in reduced latency. This paper has experimented with the design using mass-spectrometry data sets for real-time cancer detection.
+ This paper demonstrated the appropriate parameter optimization reduces latency by 20% on average. FPGA outperforms the CPU and high-end GPU for both benchmarks, despite only using half the chip resources. FPGA execution time is 56x and 372x faster than CPU and 4x and 112x faster than GPU for the Ovarian and JNCI benchmarks, respectively."	This paper has not discussed about the power efficiency between CPU, GPU and FPGA.	This paper has been limited to a single application and has not validated the developed model for various applications in the same field.	In an application with tightly coupled data-path and latency constraints, having a large number of computing resources can reduce performance.	"Hardware
+ FPGA - Intel Arria 10
+ GPU - Tesla P100
+ CPU - Intel Xeon E5-2650v2
+
+ Software
+ Altera OpenCL 16.0.2
+ Quartus Prime Pro 16.0
+
+ CPU and GPU reference design developed by
+ python 3.6.2, cuDNN 6.0, Tensorflow r1.4 and CUDA 8.0"
+3	Accelerating Mobile Applications at the Network Edge with Software-Programmable FPGAs	https://ieeexplore.ieee.org/abstract/document/8485850?casa_token=v38Gi7gDCm0AAAAA:bg-rNMjFU57s7WOvodguHdAa0t2we-aws03fACyBzjiTfkUKe5dp3BQepKM1OIA85Y9Q7c6p_LzO	Edge Computing	Hari Vikinesh	Completed	"This paper attempts to combine the advantages of edge offloading and FPGA by deploying FPGAs at the network edge to accelerate interactive mobile applications. This paper has proposed a new network-assisted computing model called FPGA-based edge Computing.
+ Experimental results from this paper show that FPGA-based edge offloading can reduce the response time and execution time by up to 3x and 15x respectively compared with CPU-based edge/cloud offloading. What is more, our system can save up to 29.5% and 16.2% of energy consumption ona  mobile device and edge nodes respectively"	This paper compared the performance between FPGA vs CPU and Edge vs Cloud. This paper does not experiment with the network-edge model results with any GPUs.	"The paper mentions that the development of efficient FPGA accelerators is difficult. Also, it has been mentioned that the development cycle is much longer than CPU-based work.
+ Also, the frequency of processors on FPGA boards is lower than the CPUs which makes a bottleneck for FPGA-based edge offloading."	"Mobile Applications: Face, Object and Digit Detection
+Algorithms Used: Viola-Jones Algorithm, BNN, CNN(for Object) and CNN"	"CPU based Edge Node: i7-7700, 8GM RAM
+FPGA: Xilinx ZC706 Board"
+4	UniWiG Unified Winograd-GEMM Architecture for accelerating CNN on FPGAs	https://ieeexplore.ieee.org/abstract/document/8711091?casa_token=45IqoHyw0yIAAAAA:pC0gzCVNkNDb1K-TyzHd6oguItOELIx-Pu9x0wHJUpmWND2mNkXGBLoQOLHKLHwi2DQ6z2ep4qJx	CNN	Anupam Kurien Mathew	Completed	"
+This paper explores hardware acceleration of CNNs on fpga. CONV layers constitute 90% of total computations in CNN. A drawback of traditional algorithms is that they are not usable for all layers of the cnn. Winograd filtering works only with small filters, so they cannot be used for the first layers of CNN.
+The proposed Uniwig architecture accelerates the both Winograd and GEMM acceleration using the sam arhcitecture. It shows performance improvement in the range of 1.4× to 4.02× with only 13% additional FPGA resources.
+"	Comparison in performance with GEMM algorithm is only highlighted in the paper. Comparison with Winograd are not provided.	Only AlexNet has been used in the paper. Additional fpga resources are used in the implemetation.	Convolution are the major task in a CNN. Acceleration of Convulutions is possible through the methods such as GEMM, Winograd or the proposed UniWig algorithm.	Xilinx XC7VX690T FPGA
+5	A Survey of Recent Attacks and Mitigation on FPGA Systems	https://ieeexplore.ieee.org/abstract/document/9516757?casa_token=41QEASqn0EkAAAAA:fp7u2ogAXRDyzyYg0LWpzCj-Iy-oNMZCU4fZh3I1J7sn4fGYbvr_uTr99DXFFL9XBsZGUV7Q0Azz	Cyber Security	Hari Vikinesh	Completed	"The generation of big data opened up a path leading to compute-intensive smart applications the FPGA has been used in the clouds as hardware accelerators. This paper discussed the security vulnerabilities in the FPGAs. This paper has discussed the major attacks that can happen on FPGA like side-channel attacks, fault injection, and convert-channel attacks.
+ This paper discussed various countermeasures that can be implemented to overcome these threats like security-oriented routing strategies, FPGA trusted execution environment, power spectral averaging and Dynamic frequency Scaling."	The cloud-FPGAs are mainly facing risks from the multi-tenant-oriented attacks. While security issues continue to arise, the corresponding countermeasures are widely proposed against those attacks.	The counter measures that has been proposed still face practical problems like overhead and power consumption. The clock glitch attack significantly change the states, outputs is illustrated with crafted phase-changed clock signal, which is infeasible in practice.	"               Threats                                      CounterMeasures
+
+ System-Level Run-Time Attacks - FPGA trusted execution Environment
+ Long Wire Attack                         - Placement and Routing
+ Convert-channel Attack               - Power Averaging"	FPGA Acceleration Card: Alveo Xilinx, PAC from Intel
+6	A Hybrid GPU-FPGA-based Computing Platform for Machine Learning	https://www.sciencedirect.com/science/article/pii/S1877050918318052	Platform Analysis	Dan Mani Binu	Completed	"The paper discuss the advantages of synthesizing machine learning models by integrating the use of FPGA s and GPU apart from CPUs which are weak for high density computing jobs.
+At the same price level, GPUs have more computing cores and are more efficient in model training whereas FPGAs whose resources are limited and expensive are rarely used for model training
+However,
+in most FPGA implementations,
+there is no instruction fetching and decoding system, this will make FPGAs run much faster than GPUs or CPUs which makes it better for interferencing
+
+The paper compares training model speeds between CPU and GPU. It was found that
+average speed of TitanXp (GPU) is about 8.8x faster than the average speed of CPU E5-1620 with the similar accuracy
+
+A comparison between CPU, GPU, FPGA was made for interferencing and it was concluded that Arria 10 is about 44.4 times faster than the average speed of CPU E5-1620 and is about 6342 times faster than the GPU TitanXp"	A comparison of power consumption between the devices was not put forward for the paper	The study was limited only to one version of each of the devices under survey	A similiar implementation of neural networks can be followed for the case at hand. Training dataset can be done in GPUs and implementation of the obtained weights and layers in FPGA	GPU, FPGA
+7	FPGA-Accelerated Machine Learning Inference as Service for Particle Physics Computing	https://link.springer.com/article/10.1007/s41781-019-0027-2	Proof of Concept in Particle Physics	Anupam Kurien Mathew	Completed	"The paper looks into heterogeneous computing solutions (particularly fpga and cpu pairs)annd their benefits compared to traditional computing. A Resnet 50 model is retrained to achieve state of the art performanvce in a classification task.
+It explores the use of Fpga coprocessor as a service in the cloud.
+They were able to achieve similar throughput (660img/s) as a GPU which uses a batching (667img/s) . It also shows that we can use a single fpga can be connected to multiple CPUs without little drop in latency, leading to more efficiency and cost effectiveness. Brainwave cloud service achieved a latency of 60ms and 10ms on an edge use case."	The aim of the paper is to explore the potential of fpgas in particle physics as a service on then cloud model. Focuses only on the inference. Only Resnet 50 model was used in the paper	The fpga as service model has a drawback that there is an unavoidable latency(60ms here) due to tarnsfer of data over a network. The paper is described by the authors as a proof of concept and details that further studies are required to bring this technology to maturity. Tools for translating advanced models to fpga need to be further developed for mass adoption.	In inference using fpga, batching is not required for high performance comparable to gpu. Multiple cpus colud use a single fpga coprocessor. Even in a cloud environment, fpga utilization can be maximised even though there is latency involved.	Microsoft BrainWave Services (uses Altera Fgpa), Intel Xeon
+8	TABLA: A unified Template-based Framework for Accelerating Statistical Machine Learning	https://ieeexplore.ieee.org/abstract/document/7446050	Training Samples using FPGA	Dan Mani Binu	Completed	"TABLA leverages the
+insight that many learning algorithms can be expressed as a
+stochastic optimization problem.
+These benefits are achieved
+while the programmers write less than 50 lines of code.
+TABLA automatically specializes the template design for a
+specific learning task by generating and integrating the hardware
+blocks that implement the gradient of the objective function.
+Therefore, a developer can specify the learning task by only
+writing the gradient of the objective function using our highlevel
+language.
+TABLA to generate accelerators for five different
+learning algorithms–logistic regression, SVM, recommender
+systems, backpropagation and linear regression–each with two
+different topologies.
+TABLA aims
+to provide a comprehensive solution from programming model
+down to circuits that can automatically generate accelerators for
+the learning phase of a class of ML algorithms
+The components of TABLA involve:
+        1. High-level programming model
+        2. Design builder
+        3. Pre designed templates
+        4. Model Compiler"	"The discussion limits itself to just the learning process of the model.
+The implemntation of prediction model using TABLA is not discussed"	"As discussed in a previous paper, training of dataset is best done with GPUs and CPUs instead of FPGA as they were found to be time consuming. So the following proposal is not feasible to be implemnted.
+Also,
+TABLA works for training using stochastic gradient descent optimization alone, hence lacks flexibility"	TABLA might be helpful for those users who lack powerful GPU and CPU access since training samples can be done at a reasonable expenses   	Xilinx Zynq FPGA
+9	FPGA-accelerated Dense Linear Machine Learning A precision Convergence Trade-off	https://ieeexplore.ieee.org/abstract/document/7966672		Anupam Kurien Mathew	Completed	This paper's goal was decrease the time taken for training a model by training it on an Fpga. The paper achieves order of magnitude speedup by using low precision data in combination with stochastic quantization. The QFSGD model on fpga converged to the same loss using quantized data within the same number of epochs as with full-precision data. They were able to achieve speedup ranging from 2X to 11X depending on the model and quantisation parameters. (Q8 achieves 2X speedup with same precision).	Only 10 thread and single thread cpu comparisoons are provided. No comparison has been made with a gpu in terms of either precision or in time taken.	The paper only looks into dense linear models.	Stochastic quantisation along with low precision data is a way to speed training on an fpga. 	"10-core CPU (Intel Xeon E5-2680 v2, 2.8 GHz) and an FPGA (Altera
+Stratix V 5SGXEA) on a 2-socket motherboard"
+10	From High-Level Deep Neural Models to FPGAs	https://ieeexplore.ieee.org/abstract/document/7783720?casa_token=_FMc_oizqzIAAAAA:F1QcVJkQjab_Pg2SwST5fMGiO6NWIfvjXjPXF6ippLD9J76EVvOb_s7ibqUW8XpuzZEG5wY8lYju	CNN Accelerator	Dan Mani Binu	Completed	"DNNWEAVER, a framework that automatically
+generates a synthesizable accelerator for a given (DNN, FPGA)
+pair from a high-level specification in Caffe.
+Results show that DNNWEAVER generated accelerators
+outperform CPUs in performance and in two of three cases
+DNNWEAVER combines handoptimized
+scalable template designs with an automated workflow
+that customizes the templates to match the specifications
+of a given (DNN, FPGA) pair.
+The input to DNNWEAVER is a high-level specification of the DNN in Berkeley Caffe format.
+DNNWEAVER
+comprises four software components; (1) the Translator, (2) the
+Design Planner, (3) the DesignWeaver, and (4) the Integrator.
+
+This dataflow architecture from ISA does not have explicit registers, which
+enables DNNWEAVER to impose significantly fewer restrictions
+on the accelerator architecture and allows portability across
+different FPGAs.
+
+The paper also discuss the various instructions for the translator eg. input,conv,pool,norm etc
+
+communication links between Processing engines help reuse and reduce memory"	"Paper has included all points that might bring concern
+Not much critisism to be made "		"A comparison study with HLS like AlexNet shows that DNNWEAVER is more advanced in optimizing because of its Template Based approach. The flexiblity of the ISA of DNNWEAVER is also notable
+
+The paper also presents an abstract of how each layer in a Convolutional neural network is optimized using the DNNWEAVER
+
+This paper can be ideal for implementation of CNN and is it is highly likely to be included in our work"	Comparisons between a large number of GPU CPU and FPGA is performed
+11	A High-Throughput and Power-Efficient FPGA Implementation of YOLO CNN for Object Detection	https://ieeexplore.ieee.org/abstract/document/8678682/?casa_token=AMBUkq0ODioAAAAA:mAQsAx63IUKrkelu38Nqtd3MHN4alTiADA_IGRKICd8P8eLaAAbiglKccyPPRKtJ8AQvqDX9VIg	Object Detection	Hari Vikinesh	Completed	"This paper discussed the implementation of YOLO algorithms on FPGA. This paper presents a high-performance hardware-efficient streaming architecture for real-time object detection by quantizing the network and optimizing the data path to eliminate the off-chip access for intermediate data.
+
+The quantized network is retrained using the  Darknet deep learning framework. The YOLO CNN is trained using PASCAL VOC 2007+2012 data set and tested using PASCAL VOC 2007. With batch processing of streaming, the proposed design achieves a throughput of 1.877 tera operation per second (TOPS) without increasing the hardware cost, which outperforms most previous designs. The comparison between various algorithms and FPGA from previous research is also mentioned in this project."	This paper does not compare the results of the proposed design with GPU and CPUs.	This paper has not dealt with the implementation of other popular algorithms utilized for object detection.	In the proposed design, all convolutional layers are fully pipelined i.e the input image is traversing layer-by-layer. Hence, it eliminates external memory access. This reduced DRAM access increases power efficiency. Also, each convolution layer is mapped to a dedicated memory block.	"Hardware
+ Virtex-7 VC707 FPGA
+
+ Software
+ Vivado (HLS Programming)"
+
+A scalable and high-accuracy streaming architecture for real-time object detection is proposed. The intermediate data are reused to minimize the size of the input buffer of each convolution layer while eliminating the access to the off-chip memory.
+A binary weight, flexible low-bit activation, hardware-centric quantization, and a retraining method for YOLO CNN are presented. The advantages of this quantization are as follows
+It requires a minimum number of DSPs, as the convolutional kernel contains only summations
+Binary weight enables storing the entire network model in on-chip memory to minimize the off-chip accesses, thereby enhancing the performance.
+The quantized network is retrained using the Darknet deep learning framework. The YOLO CNN is trained using PASCAL VOC 2007+2012 data set and tested using PASCAL VOC 2007.
+In the proposed design, all convolutional layers are fully pipelined i.e., the input image is traversing layer-by-layer. Hence, it eliminates external memory access. This reduced DRAM access increases power efficiency. Also, each convolution layer is mapped to a dedicated memory block.
+Hardware - Virtex-7 VC707 FPGA, Software - Vivado (HLS Programming)
+
+In the streaming design, the timing optimization of each layer is crucial. As each layer processes a different amount of computation at a different speed, there must be synchronization between layers for correct operation.
+This design uses the handshake mechanism to synchronize the operation of all layers.
+The input to each layer is given line-by-line. Instead of a large doubled buffer. Each layer requires only an additional line buffer to overlap the computation between layers.
+The streaming style completely eliminates the off-chip access for intermediate results, which was a limitation of the previous works.
+In the streaming design, the timing optimization of each layer is crucial. As each layer processes a different amount of computation at a different speed, there must be synchronization between layers for correct operation.
+This design uses the handshake mechanism to synchronize the operation of all layers.
+The input to each layer is given line-by-line. Instead of a large doubled buffer. Each layer requires only an additional line buffer to overlap the computation between layers.
+The streaming style completely eliminates the off-chip access for intermediate results, which was a limitation of the previous works.
+
+
+12	An FPGA-Based Reconfigurable CNN Accelerator for YOLO	https://ieeexplore.ieee.org/document/9119500	CNN Accelerator	Hari Vikinesh	Completed	This paper proposed a reconfigurable accelerator on ARM+FPGA architecture. This is based on the block-based computations, a method of combining convolutional and pooling layers is proposed. A delicate dynamic fixed-point strategy is used to transform the parameters from floating-point to 16-bit fixed-point and multiple scaling factors. The line buffer is designed to make the data encoding and decoding time cover access time of off-chip memory. The proposed architecture is implemented for YOLOv2 and YOLOv2 Tiny models on COCO and VOC 2007 respectively, with peak performance of 289GOPs at 300MHz clock frequency.	This paper does not discussed about the response time, execution time and accuracy of the model. Also, this paper does not reveal the application for the developed model.	The architecture proposed by this paper has 102 GOPS througput on average which is lesser than some previous work mentioned in the paper comparing the frequency of operation.	YOLOv2 Tiny is different from YOLOv2 in that the network is more simplified, and the preprocessing and postprocessing processes are the same. The resource utilization on the FPGA is the same for both models.	"Xilinx ZCU102 FPGA
+ HLS Programming"
+15	High-Utilization, High-Flexibility Depth-First CNN Coprocessor for Image Pixel Processing on FPGA	https://ieeexplore.ieee.org/document/9324820	Image Processing	Hari Vikinesh	Completed	"As the activation and operation count is high for the pixel processing techniques using CNN a CNN coprocessor architecture is proposed in the paper. This paper has introduced three depth-first principles to reduce I/O communication between the host processor and the FPGA. Also, to increase high throughput line based DF operations are analyzed.
+
+ The scalable design can be deployed on a wide range of FPGAs, maintaining 78%–93% DSP utilization across all algorithms (denoising, optical flow, depth estimation, segmentation, and super-resolution).For four out of the five benchmarked networks on the Zynq FPGA platform, the useful utilization for the complete network is of the art, leading to a throughput between 659 and 695 GOPS."		For a small FPGA with few columns, the throughput is a little worse for DF in comparison with layer-first because the border effects between subsequent sub-images lead to more double computations and the number of subsequent sub-images itself also increases.	The flexible coprocessor can be reprogrammed without requiring a new FPGA bit file upload, hence avoiding any latency between the executions of two consecutive tasks. This flexibility is the main advantage over the state-of-the-art architectures typically targeting only one algorithm	"Hardware - Zynq XCZU9EG
+ Software - Vivado 2018"
+
