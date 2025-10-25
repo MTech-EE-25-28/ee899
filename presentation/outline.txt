@@ -1,0 +1,94 @@
+
+Slide 1. Title
+Title: FPGA Hardware Acceleration
+Sub-Title: A Comprehensive Review
+
+Hari Vikinesh, Autumn 2025
+
+Slide 2.
+Title: Recent Trends on AI
+Content:
+Four Domains:
+Medical AI: Real-time ECG analysis, medical imaging
+Computer Vision: Object detection, facial recognition
+Edge Computing: IoT sensor processing, smart cameras
+Scientific Computing: Expectation maximization, data analytics
+
+[image showing the insane use of Open AI in recent days]
+
+Slide 3.
+Title: The Acceleration Challenge
+
+Content:
+- Computational Intensity: Billions of operations per inference
+- Memory Bandwidth: Feeding hungry neural networks with TB/s data rates
+- Energy Efficiency: Battery life vs. performance trade-offs
+- Latency Constraints: <10ms for safety-critical, <1ms for real-time
+- Flexibility: Adapting to evolving AI algorithm
+
+[Image of traditional CPU, GPU architecture]
+
+Slide 4.
+Title: Why FPGA? The sweet Spot
+Content:
+Comparison Grid:
+CPU: Flexible but slow
+GPU: Fast but power-hungry
+ASIC: Fastest but inflexible
+FPGA: Just right - Configurable performance + efficiency
+Key advantages: Reconfigurability, parallel processing, low latency, energy efficiency
+
+[Image of FPGA Architecture]
+
+Slide 5.
+Title: Multiple Paths to Acceleration
+Content:
+Four Approaches:
+Full Hardware Acceleration: Entire neural network in FPGA fabric
+speedup : 10-50x
+Hybrid CPU-FPGA: CPU for control, FPGA for compute kernels
+speedup : 5x-15x
+GPU-FPGA Collaboration: GPU for training, FPGA for inference
+speedup : 2-10x
+Hierarchical Processing: Different layers on different accelerators
+speedup : 3-20x
+
+Slide 6.
+Title: Implementation Deep Dive
+Content:
+Process Flow:
+Model Optimization: Quantization, pruning, compression
+Hardware Mapping: Parallelization strategies
+Memory Architecture: Efficient data movement
+Pipeline Design: Maximizing throughput
+Resource Utilization: DSPs, BRAMs, LUTs optimization
+[Image of One FPGA-based hardware accelerator]
+
+Slide 7.
+Title: FPGAs in Action
+Content:
+Medical AI: ECG analysis achieving 99.2% accuracy in real-time
+Computer Vision: Object detection at 30 FPS with 90% less power
+Edge Computing: IoT sensor fusion with <1ms latency
+Scientific Computing: EM algorithm 25x faster than CPU
+[Include specific performance metrics from your papers]
+
+Slide 8.
+Title: Performance Reality Check
+Content:
+Performance Comparison Table:
+Speedup factors: 2x-50x over CPU implementations
+Energy efficiency: 10x-100x better than GPUs
+Latency improvements: Sub-millisecond inference
+Resource utilization: 80%+ efficiency achievable
+Key Insight: "Right algorithm + Right FPGA design = Game-changing performance"
+
+Slide 9.
+Title: Reflection
+Contents:
+- FPGAs bridge the gap between flexibility and performance
+- Hybrid architectures unlock new possibilities
+- Energy efficiency is becoming the deciding factor
+- Reconfigurability = future-proofing your AI investment
+
+Slide 10. Thank You
